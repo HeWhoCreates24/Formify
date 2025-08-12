@@ -1,0 +1,8 @@
+@import "tailwindcss";
+
+@theme {
+  --color-majorella: #4F46E5;
+  --color-neon: #6366F1;
+  --color-rich: #111827;
+  --color-salt: #E7EBEF;
+}
