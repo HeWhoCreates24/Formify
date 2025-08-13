@@ -1,7 +1,7 @@
 function Close() {
     return ( 
-        <div>
-            Close
+        <div className="bg-white rounded-lg text-majorella p-2 font-medium">
+
         </div>
      );
 }

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import Add from "./Add";
-import {arrayMove, SortableContext, verticalListSortingStrategy} from "@dnd-kit/sortable"
-import {DndContext, closestCenter, closestCorners} from "@dnd-kit/core"
+import {arrayMove, SortableContext, sortableKeyboardCoordinates, verticalListSortingStrategy} from "@dnd-kit/sortable"
+import {DndContext, KeyboardSensor, PointerSensor, TouchSensor, closestCenter, closestCorners, useSensor, useSensors} from "@dnd-kit/core"
 import Element from "./Elements/Element";
 
 function BuilderPage() {
@@ -34,12 +34,20 @@ function BuilderPage() {
         setElements(prev => {
             const ogPos = prev.findIndex(e => e.id == active.id)
             const newPos = prev.findIndex(e => e.id == over.id)
-            return arrayMove(elements, ogPos, newPos)
+            return arrayMove(prev, ogPos, newPos)
         })
     }
 
+    const sensors = useSensors(
+        useSensor(PointerSensor),
+        useSensor(TouchSensor),
+        useSensor(KeyboardSensor, {
+            coordinateGetter: sortableKeyboardCoordinates,
+        })
+    )
+
     return ( 
-        <DndContext onDragEnd={handleDragEnd} collisionDetection={closestCenter}>
+        <DndContext onDragEnd={handleDragEnd} collisionDetection={closestCenter} sensors={sensors}>
         <div className="min-h-screen p-4 md:p-8 text-pretty text-rich">
             <form action="#" method="post" enctype="multipart/form-data" onSubmit={handleSubmit} className="rounded-lg bg-white p-4 md:p-8 flex flex-col gap-4 lg:w-6/9 mx-auto">
                 <label htmlFor="image" className="font-medium text-gray-500">Form Banner</label>
@@ -55,14 +63,15 @@ function BuilderPage() {
                         filter: headerImage ? "" : "contrast(100%)"
                     }}
                 />
-                <input type="text" name="title" id="title" placeholder="Title" className="text-3xl font-semibold focus:outline-none focus:ring-0" />
+                <input type="text" name="title" id="title" placeholder="Title" className="text-2xl py-2 font-semibold focus:outline-none focus:ring-0" />
+                <hr className="text-neon" />
                 <SortableContext items={elements.map(e => e.id)} strategy={verticalListSortingStrategy}>
                     {
-                        elements.map(e => <Element id={e.id} type={e.type} key={e.id} />)
+                        elements.map((e, index) => <Element id={e.id} type={e.type} key={e.id} setElements={setElements} index={index} />)
                     }
                 </SortableContext>
                 <Add types={["Categorize", "Close", "Comprehension"]} setElements={setElements} />
-                <button className="border-2 border-majorella bg-neon text-white font-medium py-2 px-4 rounded-lg hover:bg-majorella duration-150" >Save</button>
+                <button className="border-2 border-majorella hover:bg-neon text-white font-medium py-2 px-4 rounded-lg bg-majorella duration-150" >Save</button>
             </form>
         </div>
         </DndContext>
