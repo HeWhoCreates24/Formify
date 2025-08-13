@@ -12,6 +12,7 @@ function Category({title, id, setCats, options, setOptions, activeId}) {
     const [optInput, setOptInput] = useState("")
     const handleClose = (evt) => {
         evt.preventDefault()
+        setOptions((prev) => (prev.filter(opt => opt.catId != id)))
         setCats((prev) => (prev.filter(cat => cat.id != id)))
     }
     const handleChange = (evt) => {
@@ -46,21 +47,34 @@ function Category({title, id, setCats, options, setOptions, activeId}) {
             }
         }
     }
+
+    const handleClick = (evt) => {
+        evt.preventDefault()
+        setOptions((prev) => {
+            return [...prev, {
+                title:optInput,
+                id: crypto.randomUUID(),
+                catId: id
+            }]
+        })
+        setOptInput("")
+    }
+
     return ( 
-        <div ref={setNodeRef} className="border-2 border-neon bg-neon p-2 rounded-lg flex flex-col justify-end items-center basis-40 w-auto gap-2 grow text-nowrap">
+        <div ref={setNodeRef} className="bg-neon p-2 rounded-lg flex flex-col justify-end items-stretch max-w-full overflow-hidden gap-2 grow text-nowrap duration-150">
             {
                 options.map(op => (
                     <Option title={op.title} id={op.id} key={op.id} catId={op.catId} setOptions={setOptions} activeId={activeId} />
                 ))
             }
-            <div className="bg-white w-full p-2 rounded-lg flex items-center justify-between gap-2 ">
+            <div className="bg-white p-2 rounded-lg flex items-center justify-between gap-2 overflow-hidden">
                 <input onChange={handleChange} onKeyDown={handleKeyDown} value={optInput} type="text" name="option" id="option" placeholder="Add Options"
-                    className="outline-none grow"
+                    className="outline-none grow min-w-16"
                 />
-                <button className="font-medium">Add</button>
+                <button onClick={handleClick} className="font-medium cursor-pointer">Add</button>
             </div>
-            <div className="w-full text-white flex items-center justify-between px-1 gap-4">
-                <input type="text" name="title" id="title" value={title} onChange={handleChange} onKeyDown={handleKeyDown} className="outline-none" />
+            <div className="text-white flex items-center justify-between px-1 gap-4">
+                <input type="text" name="title" id="title" value={title} onChange={handleChange} onKeyDown={handleKeyDown} className="outline-none min-w-16" />
                 <button onClick={handleClose} className="cursor-pointer px-2">x</button>
             </div>
         </div>

@@ -17,7 +17,7 @@ function BuilderPage() {
         };
         reader.readAsDataURL(file);
         }
-    };
+    }
 
     const handleSubmit = (e) => {
         e.preventDefault();
@@ -70,7 +70,7 @@ function BuilderPage() {
                         elements.map((e, index) => <Element id={e.id} type={e.type} key={e.id} setElements={setElements} index={index} />)
                     }
                 </SortableContext>
-                <Add types={["Categorize", "Close", "Comprehension"]} setElements={setElements} />
+                <Add types={["Categorize", "Cloze", "Comprehension"]} setElements={setElements} />
                 <button className="border-2 border-majorella hover:bg-neon text-white font-medium py-2 px-4 rounded-lg bg-majorella duration-150" >Save</button>
             </form>
         </div>

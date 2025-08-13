@@ -1,5 +1,4 @@
 import { useDraggable } from "@dnd-kit/core";
-import { CSS } from "@dnd-kit/utilities";
 
 function Option({title, id, catId, setOptions, activeId}) {
     const { attributes, listeners, setNodeRef, transform } = useDraggable({ id });
@@ -13,8 +12,8 @@ function Option({title, id, catId, setOptions, activeId}) {
         })
     }
     return ( 
-        <div ref={setNodeRef} style={style} {...attributes} className="bg-white w-full p-2 rounded-lg flex justify-between duration-150">
-            <div className="flex gap-2 grow">
+        <div ref={setNodeRef} style={style} {...attributes} className="bg-white w-full p-2 rounded-lg flex justify-between duration-150 overflow-hidden">
+            <div className="flex gap-2 grow min-w-16 overflow-hidden rounded-lg">
                 <span  {...listeners} className="text-gray-300 cursor-grab">
                     ||
                 </span>
