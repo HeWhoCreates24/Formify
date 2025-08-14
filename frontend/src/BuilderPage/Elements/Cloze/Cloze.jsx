@@ -1,5 +1,5 @@
 import { useState } from "react";
-import Line from "./line";
+import Line from "./Line";
 
 function Cloze({qId}) {
     const [lines, setLines] = useState([])
