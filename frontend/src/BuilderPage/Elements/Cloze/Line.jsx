@@ -72,7 +72,7 @@ function Line({ id, str, options, setOptions, setLines}) {
                         words.map(word => (
                             word.isBlank ?
                             <Blank id={word.id} key={word.id} setWords={setWords} options={options} setOptions={setOptions}/>:
-                            <>{word.value}</>
+                            <>{word.value + " "}</>
                         ))
                     }
                     <span onClick={handleClose} className="ms-auto cursor-pointer p-1 self-start">x</span>

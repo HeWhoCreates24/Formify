@@ -49,7 +49,7 @@ function BuilderPage() {
     return ( 
         <DndContext onDragEnd={handleDragEnd} collisionDetection={closestCenter} sensors={sensors}>
         <div className="min-h-screen p-4 md:p-8 text-pretty text-rich">
-            <form action="#" method="post" enctype="multipart/form-data" onSubmit={handleSubmit} className="rounded-lg bg-white p-4 md:p-8 flex flex-col gap-4 lg:w-6/9 mx-auto">
+            <form action="#" method="post" encType="multipart/form-data" onSubmit={handleSubmit} className="rounded-lg bg-white p-4 md:p-8 flex flex-col gap-4 lg:w-6/9 mx-auto">
                 <label htmlFor="image" className="font-medium text-gray-500">Form Banner</label>
                 <input type="file" id="image" name="image" accept="image/*" onChange={handleImageChange}
                     placeholder="Header Image"
